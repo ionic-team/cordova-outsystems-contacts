@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/ionic-team/cordova-outsystems-contacts/compare/1.0.1...1.1.0) (2026-12-04)
+
+
+### Features
+
+* add pickContactField to avoid contacts permissions on Android ([#4](https://github.com/ionic-team/cordova-outsystems-contacts/issues/4)) ([83e0402](https://github.com/ionic-team/cordova-outsystems-contacts/commit/83e040239108b0e313e9448136dcd980ba4a5801))
+
 ## [1.0.1](https://github.com/ionic-team/cordova-outsystems-contacts/compare/1.0.0...1.0.1) (2026-07-31)
 
 
