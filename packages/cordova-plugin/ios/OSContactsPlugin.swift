@@ -107,10 +107,14 @@ class OSContactsPlugin: CDVPlugin {
                 self.sendError(.unknown, command.callbackId)
                 return
             }
+            guard let presenter = self.availablePresenter(from: viewController) else {
+                self.sendError(.pendingOperation, command.callbackId)
+                return
+            }
             self.pickCallbackId = command.callbackId
             let picker = CNContactPickerViewController()
             picker.delegate = self
-            self.present(picker, from: viewController)
+            presenter.present(picker, animated: true)
         }
     }
 
@@ -139,6 +143,10 @@ class OSContactsPlugin: CDVPlugin {
                 self.sendError(.unknown, command.callbackId)
                 return
             }
+            guard let presenter = self.availablePresenter(from: viewController) else {
+                self.sendError(.pendingOperation, command.callbackId)
+                return
+            }
             self.pickCallbackId = command.callbackId
             let delegate = FieldPickerDelegate(
                 onSelect: { [weak self] property in
@@ -165,7 +173,7 @@ class OSContactsPlugin: CDVPlugin {
             picker.displayedPropertyKeys = [key]
             picker.predicateForSelectionOfProperty = NSPredicate(format: "key == %@", key)
             picker.delegate = delegate
-            self.present(picker, from: viewController)
+            presenter.present(picker, animated: true)
         }
     }
 
@@ -179,18 +187,24 @@ class OSContactsPlugin: CDVPlugin {
         return callbackId
     }
 
-    /// Presents from the top-most controller so an already-presented modal
-    /// doesn't make present() fail silently (stuck pick state).
+    /// The top-most controller a picker can be presented from, or nil while a
+    /// picker is still up or sliding away.
     ///
-    /// - Parameters:
-    ///   - picker: the picker to show.
-    ///   - viewController: the controller to start looking for a presenter from.
-    private func present(_ picker: CNContactPickerViewController, from viewController: UIViewController) {
+    /// A cancelled picker settles its call before its sheet has finished closing.
+    /// Presenting on that closing sheet makes UIKit refuse silently: no delegate
+    /// callback ever fires and the call would stay pending forever. Checking first
+    /// lets the caller fail instead of leaving the plugin stuck.
+    ///
+    /// - Parameter viewController: the controller to start looking for a presenter from.
+    private func availablePresenter(from viewController: UIViewController) -> UIViewController? {
         var presenter = viewController
         while let presented = presenter.presentedViewController {
+            if presented is CNContactPickerViewController || presented.isBeingDismissed {
+                return nil
+            }
             presenter = presented
         }
-        presenter.present(picker, animated: true)
+        return presenter
     }
 
     // MARK: - Implicit permission handling
