@@ -1,3 +1,10 @@
+## [1.1.1](https://github.com/ionic-team/cordova-outsystems-contacts/compare/1.1.0...1.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ios:** prevent picker from getting stuck after quick cancel and reopen ([#5](https://github.com/ionic-team/cordova-outsystems-contacts/issues/5)) ([ca8cc20](https://github.com/ionic-team/cordova-outsystems-contacts/commit/ca8cc20f013134b351b5b4d16edeb772d35f7947))
+
 # [1.1.0](https://github.com/ionic-team/cordova-outsystems-contacts/compare/1.0.1...1.1.0) (2026-12-04)
 
 
